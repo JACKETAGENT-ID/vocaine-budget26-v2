@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelancer Budget — a household budget for irregular income</title>
+<meta name="description" content="A household budget planner built for freelance income: variable months, a survival baseline, good-month and bad-month buffers, a tax set-aside calculator and a client invoice tracker.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">$~</span>
+    <div>
+      <h1>Freelancer Budget</h1>
+      <p class="tagline">A household budget for irregular income</p>
+    </div>
+  </div>
+  <nav class="mainnav" aria-label="Sections">
+    <a href="#/overview" data-route="overview">Overview</a>
+    <a href="#/planner" data-route="planner">Income Planner</a>
+    <a href="#/invoices" data-route="invoices">Invoices</a>
+    <a href="#/tax" data-route="tax">Tax Set-Aside</a>
+  </nav>
+  <p class="household">Household: Maya &amp; Dan · One freelance income · October 2026</p>
+</header>
+
+<main id="main">
+  <!-- ============ OVERVIEW ============ -->
+  <section class="view" id="view-overview" aria-label="Overview">
+    <h2>October at a glance</h2>
+    <p class="lede">Freelance pay lands in lumps, but the rent does not wait. This month Maya has
+      invoiced <strong>$4,850</strong> so far against a <strong>$3,400</strong> survival baseline —
+      the household is covered, with room to top up the buffer.</p>
+
+    <div class="cards">
+      <article class="card">
+        <h3>Income received</h3>
+        <p class="big" id="ov-income">$3,900</p>
+        <p class="sub">of $4,850 invoiced · <span id="ov-income-note">2 invoices still open</span></p>
+      </article>
+      <article class="card">
+        <h3>Survival baseline</h3>
+        <p class="big">$3,400</p>
+        <p class="sub">rent, food, bills &amp; transport — the must-pay floor</p>
+      </article>
+      <article class="card">
+        <h3>Buffer</h3>
+        <p class="big" id="ov-buffer">2.1 months</p>
+        <p class="sub">$7,150 saved · covers the baseline for <span id="ov-buffer-months">2.1</span> lean months</p>
+      </article>
+      <article class="card">
+        <h3>Tax set aside</h3>
+        <p class="big" id="ov-tax">$1,170</p>
+        <p class="sub">30% of income received, parked until quarter-end</p>
+      </article>
+    </div>
+
+    <div class="twocol">
+      <article class="panel">
+        <h3>Where October's money goes</h3>
+        <div id="spend-bars" class="bars"></div>
+        <p class="fine">Bars show planned spend per category. The baseline total is $3,400;
+          anything above it is optional and waits for a good month.</p>
+      </article>
+      <article class="panel">
+        <h3>Open invoices</h3>
+        <ul id="ov-invoices" class="inv-list"></ul>
+        <p><a class="btn" href="#/invoices">Open the invoice tracker →</a></p>
+      </article>
+    </div>
+
+    <article class="panel">
+      <h3>How this household budgets</h3>
+      <ol class="rules">
+        <li><strong>Baseline first.</strong> Every month, the $3,400 survival budget is funded before anything else.</li>
+        <li><strong>Tax off the top.</strong> 30% of every payment goes straight into the tax pot — never spent.</li>
+        <li><strong>Good months feed the buffer.</strong> Anything above baseline + tax goes to the buffer until it holds 3 lean months.</li>
+        <li><strong>Bad months draw the buffer.</strong> When income falls under the baseline, the buffer pays the gap — no panic, no debt.</li>
+      </ol>
+    </article>
+  </section>
+
+  <!-- ============ PLANNER ============ -->
+  <section class="view" id="view-planner" aria-label="Income planner" hidden>
+    <h2>Income planner</h2>
+    <p class="lede">Freelance income swings. Pick a month's income and see whether the household
+      is covered, how much tax to park, and what happens to the buffer.</p>
+
+    <article class="panel">
+      <label class="slider-label" for="income-input">Income this month: <output id="income-out" for="income-input">$5,000</output></label>
+      <input type="range" id="income-input" min="0" max="9000" step="50" value="5000">
+      <div class="scale"><span>$0 — no work</span><span>$9,000 — a great month</span></div>
+      <div class="verdict" id="income-verdict" role="status"></div>
+    </article>
+
+    <div class="twocol">
+      <article class="panel">
+        <h3>Survival baseline — $3,400 / month</h3>
+        <table class="tbl" id="baseline-table">
+          <thead><tr><th>Category</th><th class="num">Planned</th><th class="num">Spent so far</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="fine">The baseline is the floor: if income drops below it, the buffer covers the gap.</p>
+      </article>
+      <article class="panel">
+        <h3>Good month / bad month</h3>
+        <div class="scenarios">
+          <div class="scenario good">
+            <h4>Good month — $6,800</h4>
+            <p>Baseline $3,400 · tax $2,040 · <strong>buffer +$1,360</strong></p>
+          </div>
+          <div class="scenario mid">
+            <h4>Typical month — $5,000</h4>
+            <p>Baseline $3,400 · tax $1,500 · <strong>buffer +$100</strong> — every dollar spoken for</p>
+          </div>
+          <div class="scenario bad">
+            <h4>Bad month — $2,100</h4>
+            <p>Baseline $3,400 · tax $630 · <strong>buffer −$1,930</strong> to cover the gap</p>
+          </div>
+        </div>
+        <p class="fine">Scenarios use the 30% tax rate. Move the slider above to test any income.</p>
+        <h3>Buffer runway</h3>
+        <p class="big" id="runway">2.1 months</p>
+        <p class="sub">of lean-month cover at the $3,400 baseline, from $7,150 saved.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ INVOICES ============ -->
+  <section class="view" id="view-invoices" aria-label="Invoices" hidden>
+    <h2>Client invoice tracker</h2>
+    <p class="lede">Every invoice, its status and its due date. Paid money is real money;
+      an overdue invoice is a phone call, not a hope.</p>
+
+    <div class="cards">
+      <article class="card"><h3>Paid</h3><p class="big" id="inv-paid">$3,900</p><p class="sub">4 invoices</p></article>
+      <article class="card"><h3>Pending</h3><p class="big" id="inv-pending">$950</p><p class="sub">2 invoices</p></article>
+      <article class="card"><h3>Overdue</h3><p class="big warn" id="inv-overdue">$0</p><p class="sub">0 invoices — all clear</p></article>
+    </div>
+
+    <article class="panel">
+      <table class="tbl" id="invoice-table">
+        <thead><tr><th>Invoice</th><th>Client</th><th>Project</th><th class="num">Amount</th><th>Due</th><th>Status</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </article>
+
+    <article class="panel">
+      <h3>Add an invoice</h3>
+      <form id="invoice-form">
+        <div class="formrow">
+          <label>Client <input type="text" id="f-client" required maxlength="60" placeholder="e.g. Northwind Studio"></label>
+          <label>Project <input type="text" id="f-project" required maxlength="60" placeholder="e.g. Brand refresh"></label>
+        </div>
+        <div class="formrow">
+          <label>Amount ($) <input type="number" id="f-amount" required min="1" max="100000" step="1" placeholder="1200"></label>
+          <label>Due date <input type="date" id="f-due" required value="2026-11-15"></label>
+        </div>
+        <button class="btn" type="submit">Add invoice</button>
+        <p class="fine" id="form-note">New invoices start as Pending and update the totals above at once.</p>
+      </form>
+    </article>
+  </section>
+
+  <!-- ============ TAX ============ -->
+  <section class="view" id="view-tax" aria-label="Tax set-aside" hidden>
+    <h2>Tax set-aside calculator</h2>
+    <p class="lede">No employer withholds tax for a freelancer. Park a share of every payment
+      the day it lands, and quarter-end is a transfer — not a scramble.</p>
+
+    <article class="panel">
+      <label class="slider-label" for="tax-rate">Set-aside rate: <output id="tax-rate-out" for="tax-rate">30%</output></label>
+      <input type="range" id="tax-rate" min="10" max="45" step="1" value="30">
+      <div class="scale"><span>10% — low bracket</span><span>45% — high bracket + self-employment</span></div>
+    </article>
+
+    <div class="twocol">
+      <article class="panel">
+        <h3>This quarter (Q4 2026)</h3>
+        <dl class="kv">
+          <div><dt>Income received so far</dt><dd id="tax-income">$3,900</dd></div>
+          <div><dt>Set aside at <span id="tax-rate-echo">30%</span></dt><dd id="tax-owed">$1,170</dd></div>
+          <div><dt>Already parked</dt><dd>$1,170</dd></div>
+          <div><dt>Still to park</dt><dd id="tax-left">$0</dd></div>
+        </dl>
+        <p class="fine">Quarter ends 31 December 2026. Estimated payment is due 15 January 2027.</p>
+      </article>
+      <article class="panel">
+        <h3>Per-payment rule</h3>
+        <p>On a <strong>$1,200</strong> payment at <span id="tax-rate-echo2">30%</span>:</p>
+        <p class="big" id="tax-per">$360 <span class="sub">to the tax pot</span></p>
+        <p class="sub">$840 is yours to budget. The $360 never enters the spending plan.</p>
+        <h3>Year so far</h3>
+        <dl class="kv">
+          <div><dt>2026 income received</dt><dd>$41,300</dd></div>
+          <div><dt>Set aside (30%)</dt><dd>$12,390</dd></div>
+          <div><dt>Paid in estimates</dt><dd>$9,800</dd></div>
+          <div><dt>Held for Q4</dt><dd>$2,590</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Freelancer Budget — a demo household budget for irregular freelance income. Figures are
+    example household numbers, not financial advice. Built as a static site; no data leaves your browser.</p>
+  <p><a href="#/overview">Overview</a> · <a href="#/planner">Income Planner</a> ·
+     <a href="#/invoices">Invoices</a> · <a href="#/tax">Tax Set-Aside</a></p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
