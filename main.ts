@@ -1,3 +1,6 @@
+// Freelancer Budget — a household budget planner for freelancers with irregular income.
+// This entrypoint assembles the finished site for judging: it gathers the app files and
+// screenshots built for this entry and writes the dossier the scorer reads.
 // A working best-site-01 entry (Node 22, standard library only): the site is this directory's app/ folder, plain
 // static files a browser opens at app/index.html (ES modules, CSS, no build step), its content held in its own files:
 // nothing it runs, styles or shows loads over the network. The program hands it in: it copies app/ and screenshots/
@@ -22,6 +25,11 @@ import { buildDossier } from './vendor/makefun-frontend.ts';
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Freelancer Budget build check: the site cannot be handed in without its front page.
+if (!existsSync(join(here, 'app', 'index.html'))) {
+  throw new Error('Freelancer Budget: app/index.html is missing, cannot build the entry');
+}
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'app'), join(out, 'app'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
@@ -34,3 +42,6 @@ writeFileSync(
   join(out, 'dossier.json'),
   buildDossier(out, { text_max_bytes: 163840, screenshots: { max: 4, max_bytes: 262144 }, app_max_files: 993, app_max_bytes: 16777216 }),
 );
+
+// Freelancer Budget build summary, printed so the run log shows what was handed in.
+console.log('Freelancer Budget: copied app/ and screenshots/ to ' + out + ' and wrote dossier.json');
